@@ -364,7 +364,7 @@ function sceneDoha(x: number, y: number, w: number, h: number): void {
   // West Bay towers
   const tw = Math.floor(w / 6);
   for (let i = 0; i < 6; i++) {
-    const th = 30 + ((i * 17) % 26);
+    const th = 10 + ((i * 7) % 9);
     rect(x + 4 + i * tw, y + h - 30 - th, tw - 5, th, [96, 110, 140]);
     for (let r = 0; r < Math.floor(th / 8); r++) rect(x + 7 + i * tw, y + h - 30 - th + 5 + r * 8, tw - 11, 3, [255, 220, 130]);
   }
@@ -382,10 +382,10 @@ function sceneBitcoin(x: number, y: number, w: number, h: number): void {
   for (let i = 0; i + 1 < pts.length; i++) line(pts[i]![0], pts[i]![1], pts[i + 1]![0], pts[i + 1]![1], [178, 52, 44]);
   for (let i = 0; i + 1 < pts.length; i++) line(pts[i]![0], pts[i]![1] + 1, pts[i + 1]![0], pts[i + 1]![1] + 1, [178, 52, 44]);
   // gold coin with B
-  fillCircle(x + Math.floor(w * 0.72), y + Math.floor(h * 0.42), 22, [242, 169, 32]);
-  ring(x + Math.floor(w * 0.72), y + Math.floor(h * 0.42), 22, [180, 120, 20]);
-  ring(x + Math.floor(w * 0.72), y + Math.floor(h * 0.42), 17, [180, 120, 20]);
-  drawText(x + Math.floor(w * 0.72) - 6, y + Math.floor(h * 0.42) - 7, 'B', [120, 70, 10], 2);
+  fillCircle(x + Math.floor(w * 0.72), y + Math.floor(h * 0.46), 22, [242, 169, 32]);
+  ring(x + Math.floor(w * 0.72), y + Math.floor(h * 0.46), 22, [180, 120, 20]);
+  ring(x + Math.floor(w * 0.72), y + Math.floor(h * 0.46), 17, [180, 120, 20]);
+  drawText(x + Math.floor(w * 0.72) - 6, y + Math.floor(h * 0.46) - 7, 'B', [120, 70, 10], 2);
   // down arrow
   fillPoly([[x + 14, y + h - 34], [x + 30, y + h - 34], [x + 30, y + h - 20], [x + 38, y + h - 20], [x + 22, y + h - 6], [x + 6, y + h - 20], [x + 14, y + h - 20]], [178, 52, 44]);
 }
@@ -418,12 +418,12 @@ function sceneMeloni(x: number, y: number, w: number, h: number): void {
     rect(cx - 3, y + h - 30, 18, 6, [210, 200, 172]);
   }
   // podium + speaker
-  rect(x + Math.floor(w * 0.5) - 26, y + h - 52, 52, 28, [120, 84, 48]);
-  rect(x + Math.floor(w * 0.5) - 26, y + h - 52, 52, 5, [90, 60, 32]);
-  person(x + Math.floor(w * 0.5), y + h - 76, 1, [30, 46, 84], [232, 196, 160]);
+  rect(x + Math.floor(w * 0.5) - 26, y + h - 46, 52, 22, [120, 84, 48]);
+  rect(x + Math.floor(w * 0.5) - 26, y + h - 46, 52, 5, [90, 60, 32]);
+  person(x + Math.floor(w * 0.5), y + h - 46, 1, [30, 46, 84], [232, 196, 160]);
   // Italian flags
-  flagPole(x + 8, y + 30, 34, [[46, 110, 64], [255, 255, 255], [178, 52, 44]]);
-  flagPole(x + w - 36, y + 30, 34, [[46, 110, 64], [255, 255, 255], [178, 52, 44]]);
+  flagPole(x + 8, y + 8, 20, [[46, 110, 64], [255, 255, 255], [178, 52, 44]]);
+  flagPole(x + w - 36, y + 8, 20, [[46, 110, 64], [255, 255, 255], [178, 52, 44]]);
   rect(x, y + h - 24, w, 24, [150, 128, 92]);
   // crowd dots
   for (let i = 0; i < 10; i++) fillCircle(x + 10 + i * Math.floor((w - 20) / 9), y + h - 12, 3, [60, 52, 44]);
@@ -439,13 +439,13 @@ function scenePapua(x: number, y: number, w: number, h: number): void {
   for (let i = 0; i < 3; i++) {
     const hx = x + 12 + i * Math.floor(w / 3.4);
     rect(hx, y + h - 46, 20, 14, [232, 220, 190]);
-    fillTri(hx - 2, y + h - 46, hx + 10, y + h - 56, hx + 22, y + h - 46, [178, 52, 44]);
+    fillTri(hx - 2, y + h - 46, hx + 10, y + h - 50, hx + 22, y + h - 46, [178, 52, 44]);
   }
   // palm
-  vline(x + w - 18, y + h - 52, 24, [110, 90, 60]);
-  line(x + w - 18, y + h - 52, x + w - 30, y + h - 60, [46, 110, 64]);
-  line(x + w - 18, y + h - 52, x + w - 6, y + h - 60, [46, 110, 64]);
-  line(x + w - 18, y + h - 52, x + w - 18, y + h - 62, [46, 110, 64]);
+  vline(x + w - 18, y + h - 46, 18, [110, 90, 60]);
+  line(x + w - 18, y + h - 46, x + w - 30, y + h - 50, [46, 110, 64]);
+  line(x + w - 18, y + h - 46, x + w - 6, y + h - 50, [46, 110, 64]);
+  line(x + w - 18, y + h - 46, x + w - 18, y + h - 50, [46, 110, 64]);
 }
 function sceneNvidia(x: number, y: number, w: number, h: number): void {
   sceneSky(x, y, w, h, [24, 28, 36], [44, 52, 66]);
@@ -454,8 +454,8 @@ function sceneNvidia(x: number, y: number, w: number, h: number): void {
   rect(cx - 26, cy - 20, 52, 40, [76, 176, 80]);
   rect(cx - 18, cy - 12, 36, 24, [46, 110, 64]);
   for (let i = 0; i < 6; i++) {
-    rect(cx - 32 + i * 11, cy - 26, 4, 6, [200, 200, 200]);
-    rect(cx - 32 + i * 11, cy + 20, 4, 6, [200, 200, 200]);
+    rect(cx - 32 + i * 11, cy - 24, 4, 6, [200, 200, 200]);
+    rect(cx - 32 + i * 11, cy + 18, 4, 6, [200, 200, 200]);
     rect(cx - 32, cy - 16 + i * 7, 6, 4, [200, 200, 200]);
     rect(cx + 26, cy - 16 + i * 7, 6, 4, [200, 200, 200]);
   }
@@ -475,12 +475,12 @@ function sceneVenezuela(x: number, y: number, w: number, h: number): void {
   // mountains
   fillTri(x, y + h - 26, x + Math.floor(w * 0.3), y + 26, x + Math.floor(w * 0.6), y + h - 26, [140, 160, 130]);
   // church with dome + tower
-  rect(x + Math.floor(w * 0.5) - 34, y + h - 58, 68, 34, [244, 236, 214]);
-  fillEllipse(x + Math.floor(w * 0.5), y + h - 58, 18, 10, [178, 120, 60]);
-  rect(x + Math.floor(w * 0.5) - 2, y + h - 74, 4, 8, [178, 120, 60]);
-  rect(x + Math.floor(w * 0.5) - 52, y + h - 66, 12, 42, [232, 222, 196]);
-  fillTri(x + Math.floor(w * 0.5) - 52, y + h - 66, x + Math.floor(w * 0.5) - 40, y + h - 66, x + Math.floor(w * 0.5) - 46, y + h - 78, [178, 120, 60]);
-  rect(x + Math.floor(w * 0.5) - 5, y + h - 44, 10, 20, [120, 84, 48]);
+  rect(x + Math.floor(w * 0.5) - 28, y + h - 34, 56, 10, [244, 236, 214]);
+  fillEllipse(x + Math.floor(w * 0.5), y + h - 34, 14, 8, [178, 120, 60]);
+  rect(x + Math.floor(w * 0.5) - 2, y + h - 44, 4, 5, [178, 120, 60]);
+  rect(x + Math.floor(w * 0.5) - 52, y + h - 42, 12, 18, [232, 222, 196]);
+  fillTri(x + Math.floor(w * 0.5) - 52, y + h - 42, x + Math.floor(w * 0.5) - 40, y + h - 42, x + Math.floor(w * 0.5) - 46, y + h - 50, [178, 120, 60]);
+  rect(x + Math.floor(w * 0.5) - 5, y + h - 36, 10, 12, [120, 84, 48]);
   // pilgrims
   person(x + Math.floor(w * 0.22), y + h - 44, 1, [178, 52, 44], [232, 196, 160]);
   person(x + Math.floor(w * 0.32), y + h - 40, 1, [42, 92, 150], [220, 184, 148]);
@@ -499,7 +499,7 @@ function sceneGaza(x: number, y: number, w: number, h: number): void {
   const cols: RGB[] = [[190, 170, 130], [150, 160, 170], [200, 180, 140]];
   cols.forEach((c, i) => {
     const tx = x + 16 + i * Math.floor((w - 30) / 3);
-    fillTri(tx, y + h - 34, tx + 22, y + h - 62, tx + 44, y + h - 34, c);
+    fillTri(tx, y + h - 34, tx + 22, y + h - 46, tx + 44, y + h - 34, c);
     rect(tx + 18, y + h - 40, 8, 6, [60, 50, 40]);
   });
   // flood water
